@@ -1,0 +1,9 @@
+[Unit]
+Description=QRTR TFTP service (firmware server for modem)
+After=systemd-modules-load.service
+[Service]
+ExecStart=/usr/local/bin/tqftpserv
+Restart=always
+RestartSec=2
+[Install]
+WantedBy=multi-user.target

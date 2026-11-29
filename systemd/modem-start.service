@@ -1,0 +1,10 @@
+[Unit]
+Description=Start Qualcomm modem remoteproc (PAS)
+After=rmtfs.service tqftpserv.service systemd-modules-load.service
+Requires=rmtfs.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c "echo start > /sys/class/remoteproc/remoteproc1/state"
+[Install]
+WantedBy=multi-user.target

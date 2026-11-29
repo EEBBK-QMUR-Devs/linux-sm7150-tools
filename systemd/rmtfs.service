@@ -1,0 +1,9 @@
+[Unit]
+Description=Qualcomm Remote Filesystem Service (EFS for modem)
+After=systemd-modules-load.service
+[Service]
+ExecStart=/usr/local/bin/rmtfs -s -o /var/lib/rmtfs
+Restart=always
+RestartSec=2
+[Install]
+WantedBy=multi-user.target

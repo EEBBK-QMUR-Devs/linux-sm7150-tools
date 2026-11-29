@@ -1,0 +1,10 @@
+[Unit]
+Description=Reload ath10k after modem/WLFW is up
+After=modem-start.service
+Requires=modem-start.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c "sleep 2; modprobe -r ath10k_snoc || true; modprobe ath10k_snoc"
+[Install]
+WantedBy=multi-user.target
